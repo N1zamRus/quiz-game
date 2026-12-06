@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Викторина</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Викторина</h1>
+    <h2>Сколько будет 2 + 2?</h2>
+    <div class="answers" aria-label="Варианты ответа">
+      <button type="button" data-correct="false">3</button>
+      <button type="button" data-correct="true">4</button>
+      <button type="button" data-correct="false">5</button>
+    </div>
+    <p id="result" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

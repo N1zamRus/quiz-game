@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: #f3f5fa;
+}
+
+main {
+  max-width: 32rem;
+  margin: 10vh auto;
+  padding: 2rem;
+}
+
+.answers {
+  display: flex;
+  gap: .75rem;
+}
+
+button {
+  min-width: 4rem;
+  padding: .75rem 1rem;
+  border: 1px solid #5364b8;
+  border-radius: .5rem;
+  background: white;
+  color: #263576;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #263576;
+  outline-offset: 3px;
+}
