@@ -9,17 +9,17 @@ test('выбор ответа показывает правильный резу
   assert.match(html, /data-correct="true"/);
   assert.match(html, /data-correct="false"/);
 
-  const listeners = [];
-  const result = { textContent: '' };
-  const document = {
-    querySelectorAll: () => [true, false].map(correct => ({
-      addEventListener: (_, listener) => listeners.push(() => listener({ currentTarget: { dataset: { correct: String(correct) } } })),
-    })),
-    querySelector: () => result,
-  };
-  vm.runInNewContext(fs.readFileSync('quiz.js', 'utf8'), { document });
-  listeners[0]();
-  assert.equal(result.textContent, 'Верно!');
-  listeners[1]();
-  assert.equal(result.textContent, 'Неверно. Попробуйте ещё раз.');
+  for (const [choice, expected] of [[0, 'Верно!'], [1, 'Неверно.']]) {
+    const result = { textContent: '' };
+    const buttons = [true, false].map(correct => ({
+      dataset: { correct: String(correct) },
+      disabled: false,
+      addEventListener(_, listener) { this.click = () => listener({ currentTarget: this }); },
+    }));
+    const document = { querySelectorAll: () => buttons, querySelector: () => result };
+    vm.runInNewContext(fs.readFileSync('quiz.js', 'utf8'), { document });
+    buttons[choice].click();
+    assert.equal(result.textContent, expected);
+    assert.ok(buttons.every(button => button.disabled));
+  }
 });
